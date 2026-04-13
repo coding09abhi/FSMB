@@ -1,0 +1,484 @@
+/* basic reset - learned from tutorial */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* dark mode override for green date-attendance form box */
+body.dark-mode #page-attendance .form-box[style*="background:#eef5ff"] {
+    background-color: #1a2e1a !important;
+    border-color: #3a6a3a !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* dark mode styles */
+body.dark-mode {
+    background-color: #1e1e2e;
+    color: #ddd;
+}
+
+body.dark-mode .header {
+    background-color: #12122a;
+}
+
+body.dark-mode .navbar {
+    background-color: #16162a;
+}
+
+body.dark-mode .nav-btn {
+    color: #ccc;
+}
+
+body.dark-mode .nav-btn:hover,
+body.dark-mode .nav-btn.active {
+    background-color: #3a3a5c;
+    color: #fff;
+}
+
+body.dark-mode .container {
+    background-color: #252540;
+}
+
+body.dark-mode .card {
+    background-color: #1e1e3a;
+    border-color: #444;
+}
+
+body.dark-mode table th {
+    background-color: #2e2e50;
+    color: #ddd;
+}
+
+body.dark-mode table td {
+    border-color: #444;
+}
+
+body.dark-mode table tr:nth-child(even) {
+    background-color: #2a2a45;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #2a2a45;
+    color: #ddd;
+    border-color: #555;
+}
+
+body.dark-mode .form-box {
+    background-color: #1e1e3a;
+    border-color: #444;
+}
+
+body.dark-mode .assign-card {
+    background-color: #1e1e3a;
+    border-color: #444;
+}
+
+body.dark-mode .modal-box {
+    background-color: #252540;
+    color: #ddd;
+}
+
+/* header styling */
+.header {
+    background-color: #2c3e70;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h2 {
+    font-size: 18px;
+}
+
+.header-right {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    font-size: 14px;
+}
+
+.header-right button {
+    background: #ffffff30;
+    color: white;
+    border: 1px solid white;
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.header-right button:hover {
+    background: #ffffff50;
+}
+
+/* navigation bar */
+.navbar {
+    background-color: #e8eaf0;
+    padding: 8px 15px;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #ccc;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 4px;
+    color: #444;
+}
+
+.nav-btn:hover {
+    background-color: #d0d4e0;
+}
+
+.nav-btn.active {
+    background-color: #2c3e70;
+    color: white;
+}
+
+/* main container */
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    min-height: 400px;
+}
+
+/* page show/hide */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* dashboard cards */
+.cards-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.card {
+    flex: 1;
+    min-width: 160px;
+    background: #f5f7ff;
+    border: 1px solid #dde;
+    border-radius: 6px;
+    padding: 15px;
+    text-align: center;
+}
+
+.card-title {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.card-value {
+    font-size: 26px;
+    font-weight: bold;
+    color: #2c3e70;
+}
+
+/* form box styling */
+.form-box {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.form-box label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+
+.form-box input,
+.form-box select {
+    padding: 7px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-box input:focus {
+    border-color: #2c3e70;
+}
+
+.form-box button {
+    padding: 7px 15px;
+    background-color: #2c3e70;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.form-box button:hover {
+    background-color: #1a2d5a;
+}
+
+/* tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+table th {
+    background-color: #2c3e70;
+    color: white;
+    padding: 9px 12px;
+    text-align: left;
+}
+
+table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+table tr:nth-child(even) {
+    background-color: #f7f8fc;
+}
+
+table tr:hover {
+    background-color: #eef0fa;
+}
+
+/* highlight low attendance row */
+.low-att {
+    background-color: #ffeaea !important;
+    color: #c0392b;
+}
+
+body.dark-mode .low-att {
+    background-color: #3a1a1a !important;
+    color: #ff7f7f;
+}
+
+/* action buttons inside table */
+.btn-present {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-absent {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-remove {
+    background: #888;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-marks {
+    background: #8e44ad;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* assignment cards */
+.assign-card {
+    background: #f5f7ff;
+    border: 1px solid #dde;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.assign-card h4 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.assign-card p {
+    font-size: 13px;
+    color: #666;
+}
+
+/* error message */
+.error-msg {
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* grade badge */
+.grade-A { color: #27ae60; font-weight: bold; }
+.grade-B { color: #2980b9; font-weight: bold; }
+.grade-C { color: #e67e22; font-weight: bold; }
+.grade-F { color: #e74c3c; font-weight: bold; }
+
+/* student detail view */
+.sv-block {
+    background: #f5f7ff;
+    border: 1px solid #dde;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.sv-block h4 {
+    color: #2c3e70;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.sv-block p {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+/* modal popup */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.modal-box {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    width: 320px;
+}
+
+.modal-box h4 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.modal-box label {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.modal-box button {
+    padding: 7px 15px;
+    background-color: #2c3e70;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+/* submitted / not submitted badge */
+.badge-yes {
+    background: #27ae60;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.badge-no {
+    background: #e74c3c;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* heading underline simple style */
+h3 {
+    border-bottom: 2px solid #2c3e70;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: #2c3e70;
+}
+
+body.dark-mode h3 {
+    color: #9ab;
+    border-color: #9ab;
+}
+
+/* responsive for small screens */
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .cards-row {
+        flex-direction: column;
+    }
+
+    .form-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    table th, table td {
+        padding: 6px 8px;
+    }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Subject Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- top header bar -->
+    <div class="header">
+        <h2>Faculty Subject Management Dashboard</h2>
+        <div class="header-right">
+            <span id="currentDate"></span>
+            <button onclick="toggleDarkMode()" id="darkBtn">Dark Mode</button>
+        </div>
+    </div>
+
+    <!-- navigation menu -->
+    <div class="navbar">
+        <button onclick="showPage('dashboard')" class="nav-btn active" id="nav-dashboard">Dashboard</button>
+        <button onclick="showPage('attendance')" class="nav-btn" id="nav-attendance">Attendance</button>
+        <button onclick="showPage('assignment')" class="nav-btn" id="nav-assignment">Assignments</button>
+        <button onclick="showPage('performance')" class="nav-btn" id="nav-performance">Performance</button>
+        <button onclick="showPage('studentview')" class="nav-btn" id="nav-studentview">Student View</button>
+    </div>
+
+    <!-- main content area -->
+    <div class="container">
+
+        <!-- ===== DASHBOARD PAGE ===== -->
+        <div id="page-dashboard" class="page active">
+            <h3>Dashboard Summary</h3>
+            <div class="cards-row">
+                <div class="card">
+                    <p class="card-title">Total Students</p>
+                    <p class="card-value" id="dash-total">0</p>
+                </div>
+                <div class="card">
+                    <p class="card-title">Avg Attendance</p>
+                    <p class="card-value" id="dash-attendance">0%</p>
+                </div>
+                <div class="card">
+                    <p class="card-title">Assignments Done</p>
+                    <p class="card-value" id="dash-assignment">0%</p>
+                </div>
+                <div class="card">
+                    <p class="card-title">Class Average Marks</p>
+                    <p class="card-value" id="dash-marks">0%</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top:20px;">Performance Summary</h3>
+            <table id="dash-summary-table">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Attendance %</th>
+                        <th>Marks %</th>
+                        <th>Grade</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="dash-tbody">
+                    <tr><td colspan="5">No students added yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== ATTENDANCE PAGE ===== -->
+        <div id="page-attendance" class="page">
+            <h3>Attendance Management</h3>
+
+            <!-- step 1: add student -->
+            <div class="form-box">
+                <label>Student Name:</label>
+                <input type="text" id="att-name" placeholder="Enter student name">
+                <button onclick="addStudent()">Add Student</button>
+            </div>
+
+            <!-- step 2: set total classes -->
+            <div class="form-box" style="margin-top:10px;">
+                <label>Total Classes Held:</label>
+                <input type="number" id="total-classes" placeholder="e.g. 30" min="1">
+                <button onclick="updateTotalClasses()">Update</button>
+            </div>
+
+            <!-- step 3: pick a date and take attendance -->
+            <div class="form-box" style="margin-top:10px; background:#eef5ff; border-color:#aac;">
+                <label>&#128197; Select Date for Attendance:</label>
+                <input type="date" id="att-date">
+                <button onclick="loadDateAttendance()" style="background:#1a7a3a;">Take Attendance for This Date</button>
+            </div>
+
+            <p id="att-error" class="error-msg"></p>
+
+            <!-- date-wise marking area - shown after date is selected -->
+            <div id="date-att-area" style="display:none; margin-top:15px;">
+                <h3 id="date-att-heading" style="color:#1a7a3a;"></h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>Status for This Date</th>
+                            <th>Mark Present</th>
+                            <th>Mark Absent</th>
+                        </tr>
+                    </thead>
+                    <tbody id="date-att-tbody"></tbody>
+                </table>
+            </div>
+
+            <!-- overall attendance summary table -->
+            <h3 style="margin-top:25px;">Overall Attendance Summary</h3>
+            <table id="att-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Days Present / Total</th>
+                        <th>Attendance %</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+                <tbody id="att-tbody">
+                    <tr><td colspan="5">No students added yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== ASSIGNMENT PAGE ===== -->
+        <div id="page-assignment" class="page">
+            <h3>Assignment Management</h3>
+            <div class="form-box">
+                <label>Assignment Title:</label>
+                <input type="text" id="assign-title" placeholder="Assignment name">
+                <label>Due Date:</label>
+                <input type="date" id="assign-due">
+                <button onclick="addAssignment()">Add Assignment</button>
+            </div>
+            <p id="assign-error" class="error-msg"></p>
+
+            <!-- assignment list -->
+            <div id="assign-list" style="margin-top:15px;"></div>
+
+            <!-- student submissions per assignment -->
+            <div id="assign-submissions" style="margin-top:20px;"></div>
+        </div>
+
+        <!-- ===== PERFORMANCE PAGE ===== -->
+        <div id="page-performance" class="page">
+            <h3>Student Performance</h3>
+            <div class="form-box">
+                <label>Search Student:</label>
+                <input type="text" id="search-name" placeholder="Type name to search" oninput="renderPerformance()">
+                <button onclick="sortByMarks()">Sort by Marks</button>
+            </div>
+
+            <table id="perf-table" style="margin-top:15px;">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Total Marks</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                        <th>Add/Edit Marks</th>
+                    </tr>
+                </thead>
+                <tbody id="perf-tbody">
+                    <tr><td colspan="6">No students found.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== STUDENT VIEW PAGE ===== -->
+        <div id="page-studentview" class="page">
+            <h3>Individual Student View</h3>
+            <div class="form-box">
+                <label>Select Student:</label>
+                <select id="sv-select" onchange="showStudentDetails()">
+                    <option value="">-- Select --</option>
+                </select>
+            </div>
+
+            <div id="sv-details" style="margin-top:20px;"></div>
+        </div>
+
+    </div><!-- end container -->
+
+    <!-- marks input popup (simple modal) -->
+    <div id="marks-modal" class="modal" style="display:none;">
+        <div class="modal-box">
+            <h4>Enter Marks for <span id="modal-student-name"></span></h4>
+            <label>Marks (out of 100):</label>
+            <input type="number" id="modal-marks" min="0" max="100" placeholder="0-100">
+            <p id="modal-error" class="error-msg"></p>
+            <button onclick="saveMarks()">Save</button>
+            <button onclick="closeModal()" style="background:#888;">Cancel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
